@@ -31,6 +31,11 @@
       url = "github:SpicyWasab/libfprint-SLG-nixos";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    caelestia-shell = {
+      url = "github:caelestia-dots/shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, stylix, ... }@inputs: 
@@ -117,31 +122,32 @@
             }
           ];
         };
+        
+        caelestia = nixpkgs.lib.nixosSystem {
+            inherit system;
+            specialArgs = { inherit inputs system; };
+            modules = [
+              # Import the previous configuration.nix we used,
+              # so the old configuration file still takes effect
+              ./configs/configuration.nix
+              ./configs/caelestia.nix #technically same as hyprland, but just in case I need to modify things
+            
+              home-manager.nixosModules.home-manager
+              {
+                home-manager.useGlobalPkgs = true;
+                home-manager.useUserPackages = true;
+                home-manager.backupFileExtension = "bak";
+
+                # TODO replace ryan with your own username
+                home-manager.users.wasab = import ./home/caelestia;
+
+                # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
+                home-manager.extraSpecialArgs = { inherit inputs system; };
+              }
+            ];
+          };
+        };
       };
 
-      caelestia = nixpkgs.lib.nixosSystem {
-          inherit system;
-          specialArgs = { inherit inputs system; };
-          modules = [
-            # Import the previous configuration.nix we used,
-            # so the old configuration file still takes effect
-            ./configs/configuration.nix
-            ./configs/caelestia.nix #technically same as hyprland, but just in case I need to modify things
-          
-            home-manager.nixosModules.home-manager
-            {
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.backupFileExtension = "bak";
-
-              # TODO replace ryan with your own username
-              home-manager.users.wasab = import ./home/caelestia;
-
-              # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
-              home-manager.extraSpecialArgs = { inherit inputs system; };
-            }
-          ];
-        };
-    };
   }
   

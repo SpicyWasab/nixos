@@ -1,3 +1,5 @@
+{ ... }:
+
 {
   programs.caelestia = {
     enable = true;
