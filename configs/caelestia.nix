@@ -19,6 +19,9 @@
 
   services.blueman.enable = true;
 
+  # hopefully caelestia will now show battery level
+  services.upower.enable = true;
+
   # for hyprland electron apps
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 

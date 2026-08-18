@@ -7,6 +7,7 @@
     parabolic
     gnome-solanum # pomodoro timer
     # cavalier is defined in ./programs as a HM module
+    euphonica
 
     # file manipulations and editing
     libreoffice
@@ -30,8 +31,6 @@
     anki
 
     # selfhosted !
-    appflowy
-    owncloud-client
     pika-backup # yay !
 
     # now that someone gave me a wacom tablet
