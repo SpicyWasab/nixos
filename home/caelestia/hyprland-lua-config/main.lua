@@ -95,10 +95,10 @@ hl.gesture({
 hl.gesture({
     fingers = 3,
     direction = "up",
-    action = hl.dsp.global("caelestia:launcher")
+    action = function() hl.dispatch(hl.dsp.global("caelestia:launcher")) end
 })
 hl.gesture({
     fingers = 3,
     direction = "down",
-    action = hl.dsp.global("caelestia:dashboard")
+    action = function() hl.dispatch(hl.dsp.global("caelestia:dashboard")) end
 })

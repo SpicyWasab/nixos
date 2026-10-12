@@ -6,6 +6,7 @@
      brightnessctl
      playerctl
      powertop
+     libfprint
   ];
 
   programs.hyprland.enable = true;
@@ -25,7 +26,7 @@
   # for hyprland electron apps
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
-  security.pam.services.hyprlock = {};
+  security.pam.services.hyprlock = {}; # not sure I even need this but welp
   security.rtkit.enable = true;
 
   # to allow kdeconnect
@@ -35,4 +36,6 @@
   };
 
   programs.ssh.startAgent = true;
+
+  services.fprintd.enable = true; 
 }

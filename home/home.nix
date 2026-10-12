@@ -7,6 +7,7 @@
     ./xdg.nix # for userDirs
     ./gui-common.nix # don't forget to add this as I just did...
     ./mpd.nix # mpd as well !
+    ./syncthing.nix # to sync my music library c:
   ];
 
   home = {

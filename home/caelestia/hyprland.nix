@@ -5,7 +5,7 @@
     enable = true;
     configType = "lua";
     extraLuaFiles = {
-      "config.lua" = {
+      "config" = {
         content = ./hyprland-lua-config/main.lua;
         autoLoad = true;
       };

@@ -160,6 +160,9 @@
     algorithm = "zstd";
   };
 
+  # for zed apparemment
+  programs.nix-ld.enable = true;
+
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
 

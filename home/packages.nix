@@ -31,6 +31,22 @@
       # icons
       adwaita-icon-theme
       morewaita-icon-theme
+      hicolor-icon-theme
+      # hoping it will work
+      gsettings-desktop-schemas
+      glib
+
+      #other gnome related things (nautilus)
+      # Greffons GStreamer complets pour lire AAC/M4A/MP4
+      gst_all_1.gstreamer
+      gst_all_1.gst-plugins-base
+      gst_all_1.gst-plugins-good
+      gst_all_1.gst-plugins-bad
+      gst_all_1.gst-plugins-ugly
+      gst_all_1.gst-libav
+
+      # Générateurs de miniatures pour l'audio et la vidéo
+      ffmpegthumbnailer
 
       # fonts
       font-awesome
@@ -48,5 +64,10 @@
       distrobox # putain de TIPE AHHHHHHHHH
 
       protonmail-bridge
+
+      zed-editor # trying this thanks to a recommandation of one of my classmates
+
+      yt-dlp # for download "script" to work in cli.nix
+      python314Packages.bgutil-ytdlp-pot-provider # hopefully I can make this work
     ] ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
 }

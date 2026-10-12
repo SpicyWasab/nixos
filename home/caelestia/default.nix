@@ -9,6 +9,6 @@
     ./caelestia.nix
     ./programs.nix # everything else that is programs.<something>
     ./xdg.nix # for portals
-    ./cursor.nix # for cursor
+    ./cursor.nix # for cursor, and also for icons
   ];
 }

@@ -5,6 +5,7 @@
     # music and homeworks mood
     amberol
     parabolic
+    tagger
     gnome-solanum # pomodoro timer
     # cavalier is defined in ./programs as a HM module
     euphonica
@@ -18,6 +19,9 @@
 
     # zen browser (use a home-manager module later) (edit : module is broken)
     inputs.zen-browser.packages."${system}".twilight
+
+    # helium browser
+    helium
 
     # tor browser (just in case)
     tor-browser
