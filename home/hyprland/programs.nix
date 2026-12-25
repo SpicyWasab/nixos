@@ -1,8 +1,0 @@
-{ ... }:
-
-{
-  imports = map (name: ../programs/${name})[
-    "alacritty.nix"
-    "cavalier.nix"
-  ];
-}

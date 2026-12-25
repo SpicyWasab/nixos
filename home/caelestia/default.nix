@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, system, lib, ... }:
+{ inputs, ... }:
 
 {
   imports = [

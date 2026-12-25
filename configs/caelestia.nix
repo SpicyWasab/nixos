@@ -31,7 +31,7 @@
   # for hyprland electron apps
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
-  security.pam.services.hyprlock = {}; # not sure I even need this but welp
+  # security.pam.services.hyprlock = {}; # not sure I even need this but welp
   security.rtkit.enable = true;
 
   # to allow kdeconnect
