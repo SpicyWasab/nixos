@@ -65,8 +65,8 @@
 
       zed-editor # trying this thanks to a recommandation of one of my classmates
 
-      # trying to make phoenix work
-      discord-phoenix
+      # # trying to make phoenix work
+      # discord-phoenix # will be added when the pull request is merged on nixpkgs
 
       pkgs.nerd-fonts.meslo-lg
       pkgs.nerd-fonts.fira-code
