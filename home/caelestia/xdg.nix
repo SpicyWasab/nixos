@@ -9,7 +9,7 @@
       config = {
       common.default = [ "gtk" ];
         hyprland.default = [
-          # "gtk"
+          "gtk"
           "hyprland"
         ];
       };

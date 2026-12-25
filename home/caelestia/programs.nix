@@ -3,7 +3,8 @@
 {
   imports = map (name: ../programs/${name})[
     "alacritty.nix"
-    "cavalier.nix"
+    # "cavalier.nix"
     "kitty.nix"
+    # "horizon.nix"
   ];
 }

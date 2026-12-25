@@ -8,6 +8,7 @@
     tagger
     gnome-solanum # pomodoro timer
     # cavalier is defined in ./programs as a HM module
+    cavasik # cavalier is now deprecated for lack of maintenance upstream
     euphonica
 
     # file manipulations and editing

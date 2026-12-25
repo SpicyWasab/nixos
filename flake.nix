@@ -4,7 +4,7 @@
   inputs = {
     # NixOS official package source, using the nixos-24.11 branch here
     # nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable"; 
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     stylix = {
       url = "github:nix-community/stylix/release-25.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -23,7 +23,7 @@
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       # IMPORTANT: we're using "libgbm" and is only available in unstable so ensure
-      # to have it up-to-date or simply don't specify the nixpkgs input  
+      # to have it up-to-date or simply don't specify the nixpkgs input
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -41,9 +41,14 @@
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # horizon = {
+    #   url = "github:forge-sa/horizon-nixos";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
   };
 
-  outputs = { self, nixpkgs, home-manager, stylix, ... }@inputs: 
+  outputs = { self, nixpkgs, home-manager, stylix, ... }@inputs:
     let system = "x86_64-linux";
     in {
       # Please replace my-nixos with your hostname
@@ -60,7 +65,7 @@
             ./stylix.nix # for apps and system-wide styling (grub / plymouth)
 
             stylix.nixosModules.stylix
-          
+
             home-manager.nixosModules.home-manager
             # walker.homeManagerModules.default
             {
@@ -94,7 +99,7 @@
                   };
 
                   # libfprint-tod = inputs.fprintSurface.packages."${prev.system}".libfprint-tod;
-                  
+
                   # gnome-control-center = prev.gnome-control-center.overrideAttrs (oldAttrs: {
                   #   nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ final.pkg-config ];
                   #   buildInputs = oldAttrs.buildInputs ++ [ final.libfprint ];
@@ -111,7 +116,7 @@
             ./configs/gnome.nix
 
             # ./stylix.nix # for apps and system-wide styling (grub / plymouth)
-          
+
             home-manager.nixosModules.home-manager
             # walker.homeManagerModules.default
             {
@@ -127,7 +132,7 @@
             }
           ];
         };
-        
+
         caelestia = nixpkgs.lib.nixosSystem {
             inherit system;
             specialArgs = { inherit inputs system; };
@@ -145,7 +150,7 @@
                     };
 
                     # libfprint-tod = inputs.fprintSurface.packages."${prev.system}".libfprint-tod;
-                    
+
                     # gnome-control-center = prev.gnome-control-center.overrideAttrs (oldAttrs: {
                     #   nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ final.pkg-config ];
                     #   buildInputs = oldAttrs.buildInputs ++ [ final.libfprint ];
@@ -154,16 +159,16 @@
 
                   inputs.helium.overlays.default
 
-                  # Trying to get GNOME Control Center to work with fingerprint
+                  # inputs.horizon.overlays.default
                 ];
               })
-              
+
 
               # Import the previous configuration.nix we used,
               # so the old configuration file still takes effect
               ./configs/configuration.nix
               ./configs/caelestia.nix #technically same as hyprland, but just in case I need to modify things
-            
+
               home-manager.nixosModules.home-manager
               {
                 home-manager.useGlobalPkgs = true;
@@ -182,4 +187,3 @@
       };
 
   }
-  

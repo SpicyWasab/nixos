@@ -2,6 +2,11 @@
 { config, pkgs, inputs, lib, ... }:
 
 {
+  # just to try it out
+  # imports = [ inputs.horizon.nixosModules.default ];
+
+  # programs.horizon.enable = true;
+
   environment.systemPackages = with pkgs; [
      brightnessctl
      playerctl
@@ -37,5 +42,5 @@
 
   programs.ssh.startAgent = true;
 
-  services.fprintd.enable = true; 
+  services.fprintd.enable = true;
 }

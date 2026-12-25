@@ -65,12 +65,12 @@
         # my favorite prompt
         { name = "tide" ; src = pkgs.fishPlugins.tide.src; }
       ];
-      
+
     };
 
     # for the above yt-dlp script to work with PO tokens
     xdg.configFile."yt-dlp/plugins/bgutil-ytdlp-pot-provider".source = "${pkgs.python3Packages.bgutil-ytdlp-pot-provider}/${pkgs.python3.sitePackages}";
-    
+
     # neovim !
     programs.neovim = {
       enable = true;
@@ -139,7 +139,12 @@
   # git (took me a while)
   programs.git = {
     enable = true;
-    userName  = "Wasab'";
-    userEmail = "spicywasab+github@proton.me";
+    settings.user = {
+      name  = "Wasab'";
+      email = "spicywasab+github@proton.me";
+    };
   };
+
+  # starting to use nix flakes to develop
+  programs.direnv.enable = true;
 }
