@@ -15,16 +15,11 @@
 
   environment.systemPackages = with pkgs; [
     # brightnessctl
-    # playerctl
+    playerctl
     # powertop
-    # libfprint
-    # mako
-    # xdg-desktop-portal-gtk
-    # xdg-desktop-portal-gnome
-    # gnome-keyring
+    libfprint
   ];
 
-  # Enable the COSMIC login manager
   programs.niri.enable = true;
 
   # services.greetd = {
@@ -41,12 +36,13 @@
     enable = true;
     settings = {
       cursor.size = 24;
-      keyboard.layout = "us";
+      # keyboard.layout = "fr";
     };
     cursorTheme = {
       package = pkgs.bibata-cursors;
       name = "Bibata-Modern-Ice";
     };
+    passwordlessSyncUsers = [ "wasab" ];
   };
 
   # services.gvfs.enable = true; # required for nautilus
