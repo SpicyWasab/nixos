@@ -5,7 +5,6 @@
   xdg = {
     portal = {
       enable = true;
-      # xdgOpenUsePortal = true;
       config.common = {
         default = [ "gtk" ];
         "org.freedesktop.impl.portal.FileChooser" = [
@@ -14,9 +13,9 @@
         ];
       };
       extraPortals = [
-      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
-      pkgs.xdg-desktop-portal-gtk
-    ];
+        inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+        pkgs.xdg-desktop-portal-gtk
+      ];
     };
   };
 }

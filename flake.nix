@@ -1,22 +1,6 @@
 {
   description = "A simple NixOS flake, but I put it in my .config folder";
 
-  # nixConfig = {
-  #   # will be appended to the system-level substituters
-  #   extra-substituters = [
-  #     # nix community's cache server
-  #     "https://nix-community.cachix.org"
-  #     "https://noctalia.cachix.org"
-  #   ];
-
-  #   # will be appended to the system-level trusted-public-keys
-  #   extra-trusted-public-keys = [
-  #     # nix community's cache server public key
-  #     "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-  #     "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-  #   ];
-  # };
-
   inputs = {
     # NixOS official package source, using the nixos-24.11 branch here
     # nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
@@ -44,6 +28,7 @@
 
     luciole = {
         url = "github:noctalia-dev/luciole/cachix";
+        # no follows in order to not miss the cache
     };
   };
 
@@ -73,11 +58,7 @@
                 ];
               }
 
-
-              # Import the previous configuration.nix we used,
-              # so the old configuration file still takes effect
-              ./configs/configuration.nix
-              ./configs/niri.nix
+              ./configs/wasab-slg2-nixos
 
               home-manager.nixosModules.home-manager
               {
@@ -86,7 +67,7 @@
                 home-manager.backupFileExtension = "bak";
 
                 # TODO replace ryan with your own username
-                home-manager.users.wasab = import ./home/niri;
+                home-manager.users.wasab = import ./home/wasab-slg2-nixos;
 
                 # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
                 home-manager.extraSpecialArgs = { inherit inputs system; };

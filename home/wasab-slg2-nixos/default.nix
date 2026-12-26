@@ -1,12 +1,21 @@
-{ config, pkgs, inputs, system, lib, ... }:
+{ inputs, pkgs, ... }:
 
 {
   imports = [
-    ./packages.nix
-    ./cli.nix # shell and cli programs
-    ./xdg.nix # for userDirs
-    ./gui-common.nix # don't forget to add this as I just did...
-    ./mpd.nix # mpd as well !
+    ../xdg.nix
+    ../cli.nix # shell and cli programs
+
+    ./packages/misc.nix
+    ./packages/programming.nix
+
+    # gui apps I use
+    ./gui-common.nix
+
+    # my niri desktop settings
+    ./niri
+
+    # music
+    ./mpd.nix
     ./syncthing.nix # to sync my music library c:
   ];
 
@@ -15,7 +24,7 @@
     homeDirectory = "/home/wasab";
     stateVersion = "25.05";
   };
-  
+
   # let home manager install and manage itself
   programs.home-manager.enable = true;
 }

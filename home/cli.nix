@@ -1,6 +1,21 @@
 { pkgs, ... }:
 
 {
+  home.packages = with pkgs; [
+      # survival kit
+      fastfetch # can't live without it
+      eza
+      zip
+      unzip
+      xz
+      bat
+      htop
+      yazi
+
+      # terminal browsers (Ploum le goat)
+      offpunk
+  ];
+
   # my favorite shell
   # (because i'm too lazy and don't have time to get into zsh for now)
   programs.fish = {
