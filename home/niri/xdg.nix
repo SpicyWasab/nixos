@@ -1,22 +1,22 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   # usual xdg user dirs
   xdg = {
     portal = {
       enable = true;
-      xdgOpenUsePortal = true;
-      config = {
-      common.default = [ "gtk" ];
-        hyprland.default = [
+      # xdgOpenUsePortal = true;
+      config.common = {
+        default = [ "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = [
+          "luciole"
           "gtk"
-          "hyprland"
         ];
       };
-      extraPortals = with pkgs; [
-        xdg-desktop-portal-gtk
-        xdg-desktop-portal-hyprland
-      ];
+      extraPortals = [
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+      pkgs.xdg-desktop-portal-gtk
+    ];
     };
   };
 }

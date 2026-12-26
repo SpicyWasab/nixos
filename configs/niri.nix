@@ -15,7 +15,7 @@
 
   environment.systemPackages = with pkgs; [
     # brightnessctl
-    playerctl
+    # playerctl
     # powertop
     libfprint
   ];
@@ -45,7 +45,7 @@
     passwordlessSyncUsers = [ "wasab" ];
   };
 
-  # services.gvfs.enable = true; # required for nautilus
+  services.gvfs.enable = true; # required for luciole
   # services.gnome.glib-networking.enable = true;
   # programs.dconf.enable = true; # trying really hard to make nautilus work with network fs since I now have a nextcloud instance
   # environment.sessionVariables.GIO_EXTRA_MODULES = "${config.services.gvfs.package}/lib/gio/modules";

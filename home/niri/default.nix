@@ -6,7 +6,7 @@
     ../home.nix # obviously
     ./packages.nix # packages
     ./programs.nix # everything else that is programs.<something>
-    # ./xdg.nix # for portals
+    ./xdg.nix # for portals
     ./cursor.nix # for cursor, and also for icons
   ];
   programs.noctalia = {
