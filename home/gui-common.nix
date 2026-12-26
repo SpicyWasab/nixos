@@ -23,7 +23,7 @@
     helium
 
     # tor browser (just in case)
-    tor-browser # I mean, I can remove this I think
+    # tor-browser # I mean, I can remove this I think
 
     thunderbird
 
@@ -31,7 +31,7 @@
     obsidian
 
     # anki (vive la prépaaaa)
-    anki
+    anki-bin
 
     # selfhosted !
     pika-backup # yay ! # à gérer une fois que j'aurais fait de l'espace
@@ -41,12 +41,12 @@
     # xournalpp # apparently there's a neat obsidian plugin so let's try this
 
     # pas une bonne idée avec la prépa mais faut bien que je profite un peu
-    heroic
-    steam
+    # heroic
+    # steam
     prismlauncher
 
     # histoire de pouvoir vloguer avec le style à la seul sur mars
-    obs-studio
+    # obs-studio
 
     # planifying things
     planify

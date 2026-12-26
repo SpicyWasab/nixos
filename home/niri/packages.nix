@@ -5,28 +5,22 @@
     # terminal browsers
     offpunk
 
-    # hyprland-related
-    hypridle
-    hyprpaper
-    waybar
-    hyprshot
-
     # gui apps (gnome core)
-    nautilus
-    sushi
+    # nautilus
+    # sushi
     baobab
     gnome-disk-utility
-    mission-center
+    # mission-center
     decibels
     showtime
     loupe
-    evince
+    papers # papers has been usable for a while now
     warp
 
     # slowly replacing every gui app with an alternative
-    zathura # instead of evince (which was great)
-    imv
-    feh
-    qimgv
+    # zathura # instead of evince (which was great)
+    # imv
+    # feh
+    # qimgv
   ];
 }

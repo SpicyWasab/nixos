@@ -1,6 +1,22 @@
 {
   description = "A simple NixOS flake, but I put it in my .config folder";
 
+  # nixConfig = {
+  #   # will be appended to the system-level substituters
+  #   extra-substituters = [
+  #     # nix community's cache server
+  #     "https://nix-community.cachix.org"
+  #     "https://noctalia.cachix.org"
+  #   ];
+
+  #   # will be appended to the system-level trusted-public-keys
+  #   extra-trusted-public-keys = [
+  #     # nix community's cache server public key
+  #     "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+  #     "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+  #   ];
+  # };
+
   inputs = {
     # NixOS official package source, using the nixos-24.11 branch here
     # nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
@@ -26,10 +42,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # horizon = {
-    #   url = "github:forge-sa/horizon-nixos";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    luciole = {
+        url = "github:noctalia-dev/luciole/cachix";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs:

@@ -44,7 +44,7 @@
     # Hide the OS choice for bootloaders.
     # It's still possible to open the bootloader list by pressing any key
     # It will just not appear on screen unless a key is pressed
-    loader.timeout = 0;  
+    loader.timeout = 0;
   };
 
   networking.hostName = "wasab-slg2-nixos"; # Define your hostname.
@@ -95,17 +95,34 @@
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
-  
+
   nix.settings = {
     # flakes baby !
     experimental-features = [ "nix-command" "flakes" ];
-    
+
     # because my computer starts to freeze whenever I upgrade after a long time without doing so...
     # TODO : what are the best values here ?
     max-jobs = 2;
     cores = 2;
 
     auto-optimise-store = true;
+
+    # Binary caches
+    trusted-users = ["wasab"];
+
+    substituters = [
+      # nix community's cache server
+      "https://cache.nixos.org"
+      "https://nix-community.cachix.org"
+      "https://noctalia.cachix.org"
+    ];
+
+    # will be appended to the system-level trusted-public-keys
+    trusted-public-keys = [
+      # nix community's cache server public key
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
   };
 
   nix.gc = {
@@ -127,8 +144,8 @@
   hardware.bluetooth.enable = true; # enables support for Bluetooth
   hardware.bluetooth.powerOnBoot = true; # powers up the default Bluetooth controller on boot
 
-  
-  
+
+
   # because this was annoying (et comme ça je suis sûr de pas éteindre mon ordi accidentellement en cours...
   services.logind.settings.Login = {
     # don’t shutdown when power button is short-pressed

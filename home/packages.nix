@@ -45,15 +45,15 @@
 
       #other gnome related things (nautilus)
       # Greffons GStreamer complets pour lire AAC/M4A/MP4
-      gst_all_1.gstreamer
-      gst_all_1.gst-plugins-base
-      gst_all_1.gst-plugins-good
-      gst_all_1.gst-plugins-bad
-      gst_all_1.gst-plugins-ugly
-      gst_all_1.gst-libav
+      # gst_all_1.gstreamer
+      # gst_all_1.gst-plugins-base
+      # gst_all_1.gst-plugins-good
+      # gst_all_1.gst-plugins-bad
+      # gst_all_1.gst-plugins-ugly
+      # gst_all_1.gst-libav
 
       # Générateurs de miniatures pour l'audio et la vidéo
-      ffmpegthumbnailer
+      # ffmpegthumbnailer
 
       # fonts
       font-awesome # to delete at some point ? I think I added it with waybar. Unsure if Caelestia need these.
