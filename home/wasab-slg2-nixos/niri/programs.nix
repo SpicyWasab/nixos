@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, config, ... }:
 
 {
   imports = [ inputs.luciole.homeModules.default ];
@@ -11,6 +11,9 @@
       background_opacity = "0.75";
       background_blur = "5";
     };
+    extraConfig = ''
+      include ${config.xdg.configHome}/kitty/themes/noctalia.conf
+    '';
   };
 
   # noctalia's file explorer
